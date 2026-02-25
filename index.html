@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="ja">
+<ヘッド>
+    <メタ文字セット="UTF-8">
+    <meta name="ビューポート" content="width=デバイス幅、初期スケール=1.0">
+    <title>スマートサポート。スマートスクール。 | 学校向けITソリューション</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" クロスオリジン>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@300;400;500;600;700;800;900&display=swap" rel="スタイルシート">
+    <スタイル>
+        ：根 {
+            --bg-プライマリ: #0a0a0f;
+            --bg-セカンダリ: #0d0d1a;
+            --bg-gradient-start: #0a0a0f;
+            --bg-gradient-end: #0a1628;
+            --アクセントオレンジ: #ff6b35;
+            --accent-orange-glow: rgba(255, 107, 53, 0.6);
+            --アクセントシアン: #00d4ff;
+            --accent-cyan-glow: rgba(0, 212, 255, 0.6);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --text-muted: rgba(255, 255, 255, 0.5);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --ガラスの境界線: rgba(255, 255, 255, 0.1);
+            --glass-shadow: rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            マージン: 0;
+            パディング: 0;
+            ボックスのサイズ: 境界線ボックス;
+        }
+
+        html {
+            スクロール動作: スムーズ;
+        }
+
+        体 {
+            フォントファミリー: 'Inter'、'Noto Sans JP'、サンセリフ;
+            背景: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            色: var(--text-primary);
+            行の高さ: 1.6;
+            オーバーフローx: 非表示;
+            最小高さ: 100vh;
+        }
+
+        /* ===== ナビゲーション ===== */
+        ナビ {
+            位置: 固定;
+            上: 0;
+            左: 0;
+            右: 0;
+            zインデックス: 1000;
+            パディング：1.5rem 5%;
+            ディスプレイ: フレックス;
+            コンテンツの両端揃え: スペース間のスペース;
+            アイテムの位置揃え: 中央;
+            背景: rgba(10, 10, 15, 0.8);
+            背景フィルター: ぼかし(20px);
+            -webkit-backdrop-filter: ぼかし(20px);
+            border-bottom: 1px ソリッド var(--glass-border);
+            遷移: すべて 0.3 秒の緩和;
+        }
+
+        nav.scrolled {
+            パディング: 1rem 5%;
+            背景: rgba(10, 10, 15, 0.95);
+        }
+
+        .ロゴ {
+            フォントサイズ: 1.5rem;
+            フォントの太さ: 800;
+            背景: linear-gradient(135deg, var(--accent-orange) 0%, var(--accent-cyan) 100%);
+            -webkit-background-clip: テキスト;
+            -webkit-text-fill-color: 透明;
+            背景クリップ: テキスト;
+            文字間隔: -0.02em;
+        }
+
+        .nav-links {
+            ディスプレイ: フレックス;
+            ギャップ：2.5rem;
+            リストスタイル: なし;
+        }
+
+        .nav-links a {
+            色: var(--text-secondary);
+            テキスト装飾: なし;
+            フォントサイズ: 0.9rem;
+            フォントの太さ: 500;
+            遷移: すべて 0.3 秒の緩和;
+            位置: 相対的;
+        }
+
+        .nav-links a::after {
+            コンテンツ： '';
+            位置: 絶対;
+            下: -4px;
+            左: 0;
+            幅: 0;
+            高さ: 2px;
+            背景: linear-gradient(90deg, var(--accent-orange), var(--accent-cyan));
+            トランジション: 幅 0.3 秒、イーズ;
+        }
+
+        .nav-links a:hover {
+            色: var(--text-primary);
+        }
+
+        .nav-links a:hover::after {
+            幅: 100%;
+        }
+
+        /* ===== ヒーローセクション ===== */
+        。ヒーロー {
+            最小高さ: 100vh;
+            ディスプレイ: フレックス;
+            アイテムの位置揃え: 中央;
+            コンテンツの配置: 中央;
+            位置: 相対的;
+            パディング: 120px 5% 80px;
+            オーバーフロー: 非表示;
+        }
+
+        .hero-bg {
+            位置: 絶対;
+            上: 0;
+            左: 0;
+            右: 0;
+            下部: 0;
+            zインデックス: 0;
+        }
+
+        .hero-bg::before {
+            コンテンツ： '';
+            位置: 絶対;
+            上位: 20%
+            左：10％
+            幅: 500px;
+            高さ: 500px;
+            背景: 放射状グラデーション(円、var(--accent-orange-glow) 0%、透明 70%);
+            フィルター: ぼかし(100px);
+            アニメーション: 8 秒のパルス、イーズイン アウト、無限;
+        }
+
+        .hero-bg::after {
+            コンテンツ： '';
+            位置: 絶対;
+            下部：20%
+            右：10%
+            幅: 600px;
+            高さ: 600px;
+            背景: 放射状グラデーション(円、var(--accent-cyan-glow) 0%、透明 70%);
+            フィルター: ぼかし(120px);
+            アニメーション: パルス 8 秒、イーズイン アウト 無限 4 秒。
+        }
+
+        @keyframes パルス {
+            0%, 100% { 不透明度: 0.5; 変換: スケール(1); }
+            50% { 不透明度: 0.8; 変換: スケール(1.1); }
+        }
+
+        .グリッド線 {
+            位置: 絶対;
+            上: 0;
+            左: 0;
+            右: 0;
+            下部: 0;
+            背景画像:
+                線形グラデーション(rgba(255,255,255,0.03) 1px、透明1px)、
+                線形グラデーション(90度、rgba(255,255,255,0.03) 1px、透明1px);
+            背景サイズ: 80px 80px;
+            アニメーション: gridMove 20 秒線形無限;
+        }
+
+        @keyframes グリッド移動 {
+            0% { 変換: perspective(500px) rotateX(60deg) translateY(0); }
+            100% { 変換: perspective(500px) rotateX(60deg) translateY(80px); }
+        }
+
+        .浮動要素 {
+            位置: 絶対;
+            上: 0;
+            左: 0;
+            右: 0;
+            下部: 0;
+            オーバーフロー: 非表示;
+            ポインタイベント: なし;
+        }
+
+        .floating-circle {
+            位置: 絶対;
+            ボーダー: 1px ソリッド var(--glass-border);
+            境界線の半径: 50%;
+            アニメーション: float 15s ease-in-out infinite;
+        }
+
+        .floating-circle:n番目の子(1) {
+            幅: 300px;
+            高さ: 300px;
+            上位: 10%
+            右：15%
+            アニメーション遅延: 0秒;
+        }
+
+        .floating-circle:n番目の子(2) {
+            幅: 200px;
+            高さ: 200px;
+            下部：20%
+            左：10％
+            アニメーション遅延: -5秒;
+        }
+
+        .floating-circle:n番目の子(3) {
+            幅: 150px;
+            高さ: 150px;
+            上位: 40%
+            左：20％
+            アニメーション遅延: -10秒;
+        }
+
+        @keyframes フロート {
+            0%, 100% { 変換: translateY(0) 回転(0度); }
+            50% { 変換: translateY(-30px) 回転(180度); }
+        }
+
+        .hero-content {
+            位置: 相対的;
+            zインデックス: 1;
+            テキスト配置: 中央;
+            最大幅: 1000px;
+        }
+
+        .タグライン {
+            表示: インラインブロック;
+            パディング: 0.5rem 1.5rem;
+            背景: var(--glass-bg);
+            ボーダー: 1px ソリッド var(--glass-border);
+            境界線の半径: 50px;
+            フォントサイズ: 0.85rem;
+            フォントの太さ: 500;
+            色: var(--accent-cyan);
+            マージン下部: 2rem;
+            背景フィルター: ぼかし(10px);
+            文字間隔: 0.1em;
+            アニメーション: fadeInUp 1秒ずつ前進;
+            不透明度: 0;
+        }
+
+        .ヒーロータイトル{
+            フォントサイズ: クランプ(2.5rem, 6vw, 4.5rem);
+            フォントの太さ: 900;
+            行の高さ: 1.1;
+            マージン下部: 1.5rem;
+            文字間隔: -0.03em;
+            アニメーション: fadeInUp 1s ease 0.2s forwards;
+            不透明度: 0;
+        }
+
+        .ヒーロータイトル .ハイライト {
+            背景: linear-gradient(135deg, var(--accent-orange) 0%, var(--accent-cyan) 100%);
+            -webkit-background-clip: テキスト;
+            -webkit-text-fill-color: 透明;
+            背景クリップ: テキスト;
+        }
+
+        .hero-subtitle {
+            フォントサイズ: クランプ(1rem, 2vw, 1.25rem);
+            色: var(--text-secondary);
+            マージン下部: 3rem;
+            最大幅: 600px;
+            左マージン: 自動;
+            右マージン: 自動;
+            フォントの太さ: 400;
+            アニメーション: fadeInUp 1s ease 0.4s forwards;
+            不透明度: 0;
+        }
+
+        .hero-cta {
+            ディスプレイ: フレックス;
+            ギャップ：1.5rem;
+            コンテンツの配置: 中央;
+            flex-wrap: ラップ;
+            アニメーション: fadeInUp 1s ease 0.6s forwards;
+            不透明度: 0;
+        }
+
+        .btn {
+            パディング：1rem 2.5rem;
+            境界線の半径: 50px;
+            フォントサイズ: 1rem;
+            フォントの太さ: 600;
+            テキスト装飾: なし;
+            遷移: すべて 0.3 秒の緩和;
+            カーソル: ポインタ;
+            境界線: なし;
+            ディスプレイ: インラインフレックス;
+            アイテムの位置揃え: 中央;
+            ギャップ：0.5rem;
+        }
+
+        .btn-プライマリ {
+            背景: linear-gradient(135deg, var(--accent-orange) 0%, #ff8c5a 100%);
+            色: 白;
+            ボックスシャドウ: 0 10px 40px var(--accent-orange-glow);
+        }
+
+        .btn-primary:hover {
+            変換: translateY(-3px);
+            ボックスシャドウ: 0 15px 50px var(--accent-orange-glow);
+        }
+
+        .btn-セカンダリ {
+            背景: var(--glass-bg);
+            色: var(--text-primary);
+            ボーダー: 1px ソリッド var(--glass-border);
+            背景フィルター: ぼかし(10px);
+        }
+
+        .btn-secondary:hover {
+            背景: rgba(255, 255, 255, 0.1);
+            境界線の色: var(--accent-cyan);
+            ボックスシャドウ: 0 0 30px rgba(0, 212, 255, 0.2);
+        }
+
+        @keyframes フェードインアップ {
+            から {
+                不透明度: 0;
+                変換: translateY(30px);
+            }
+            に {
+                不透明度: 1;
+                変換: translateY(0);
+            }
+        }
+
+        /* ===== サービスセクション ===== */
+        .サービス {
+            パディング: 120px 5%;
+            位置: 相対的;
+        }
+
+        .セクションヘッダー{
+            テキスト配置: 中央;
+            マージン下部: 4rem;
+        }
+
+        .セクションラベル {
+            表示: インラインブロック;
+            パディング: 0.4rem 1rem;
+            背景: linear-gradient(135deg, rgba(255, 107, 53, 0.2) 0%, rgba(0, 212, 255, 0.2) 100%);
+            ボーダー: 1px ソリッド var(--glass-border);
+            境界線の半径: 50px;
+            フォントサイズ: 0.75rem;
+            フォントの太さ: 600;
+            色: var(--accent-cyan);
+            マージン下部: 1rem;
+            文字間隔: 0.15em;
+            テキスト変換: 大文字;
+        }
+
+        .セクションタイトル {
+            フォントサイズ: clamp(2rem, 4vw, 3rem);
+            フォントの太さ: 800;
+            文字間隔: -0.02em;
+        }
+
+        .カルーセルコンテナ {
+            位置: 相対的;
+            最大幅: 1200px;
+            マージン: 0 自動;
+            オーバーフロー: 非表示;
+        }
+
+        .カルーセルトラック{
+            ディスプレイ: フレックス;
+            遷移: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .carousel-slide {
+            最小幅: 100%;
+            パディング: 0 2rem;
+        }
+
+        .サービスカード{
+            背景: var(--glass-bg);
+            ボーダー: 1px ソリッド var(--glass-border);
+            境界線の半径: 24px;
+            パディング: 3rem;
+            背景フィルター: ぼかし(20px);
+            -webkit-backdrop-filter: ぼかし(20px);
+            位置: 相対的;
+            オーバーフロー: 非表示;
+            最小高さ: 400px;
+            ディスプレイ: フレックス;
+            flex-direction: 列;
+            コンテンツの配置: 中央;
+        }
+
+        .service-card::before {
+            コンテンツ： '';
+            位置: 絶対;
+            上: 0;
+            左: 0;
+            右: 0;
+            高さ: 3px;
+            背景: linear-gradient(90deg, var(--accent-orange), var(--accent-cyan));
+        }
+
+        .service-card::after {
+            コンテンツ： '';
+            位置: 絶対;
+            上: -50%;
+            右: -50%;
+            幅: 100%;
+            高さ: 100%;
+            背景: 放射状グラデーション(円、RGBA(0, 212, 255, 0.1) 0%、透明70%);
+            ポインタイベント: なし;
+        }
+
+        .サービス番号 {
+            フォントサイズ: 5rem;
+            フォントの太さ: 900;
+            背景: linear-gradient(135deg, rgba(255, 107, 53, 0.3) 0%, rgba(0, 212, 255, 0.3) 100%);
+            -webkit-background-clip: テキスト;
+            -webkit-text-fill-color: 透明;
+            背景クリップ: テキスト;
+            位置: 絶対;
+            上: 1rem;
+            右：2rem;
+            行の高さ: 1;
+        }
+
+        .サービスアイコン {
+            幅: 60px;
+            高さ: 60px;
+            背景: linear-gradient(135deg, var(--accent-orange) 0%, var(--accent-cyan) 100%);
+            境界線の半径: 16px;
+            ディスプレイ: フレックス;
+            アイテムの位置揃え: 中央;
+            コンテンツの配置: 中央;
+            マージン下部: 1.5rem;
+            フォントサイズ: 1.5rem;
+        }
+
+        .サービスタイトル {
+            フォントサイズ: 1.5rem;
+            フォントの太さ: 700;
+            下部マージン: 0.75rem;
+            色: var(--text-primary);
+        }
+
+        .サービスメイン{
+            フォントサイズ: クランプ(1.5rem, 3vw, 2rem);
+            フォントの太さ: 800;
+            マージン下部: 1rem;
+            行の高さ: 1.3;
+        }
+
+        .サービス説明{
+            フォントサイズ: 1rem;
+            色: var(--text-secondary);
+            行の高さ: 1.8;
+        }
+
+        .carousel-nav {
+            ディスプレイ: フレックス;
+            コンテンツの配置: 中央;
+            アイテムの位置揃え: 中央;
+            ギャップ: 1rem;
+            上マージン: 2rem;
+        }
+
+        .carousel-btn {
+            幅: 50px;
+            高さ: 50px;
+            境界線の半径: 50%;
+            背景: var(--glass-bg);
+            ボーダー: 1px ソリッド var(--glass-border);
+            色: var(--text-primary);
+            カーソル: ポインタ;
+            遷移: すべて 0.3 秒の緩和;
+            ディスプレイ: フレックス;
+            アイテムの位置揃え: 中央;
+            コンテンツの配置: 中央;
+            フォントサイズ: 1.2rem;
+        }
+
+        .carousel-btn:hover {
+            背景: rgba(255, 255, 255, 0.1);
+            境界線の色: var(--accent-cyan);
+            ボックスシャドウ: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .carousel-dots {
+            ディスプレイ: フレックス;
+            ギャップ：0.5rem;
+        }
+
+        .carousel-dot {
+            幅: 12px;
+            高さ: 12px;
+            境界線の半径: 50%;
+            背景: var(--glass-border);
+            カーソル: ポインタ;
+            遷移: すべて 0.3 秒の緩和;
+        }
+
+        .carousel-dot.active {
+            背景: linear-gradient(135deg, var(--accent-orange), var(--accent-cyan));
+            ボックスシャドウ: 0 0 15px var(--accent-cyan-glow);
+        }
+
+        /* ===== セクションについて ===== */
+        。について {
+            パディング: 120px 5%;
+            位置: 相対的;
+        }
+
+        .about-container {
+            最大幅: 1200px;
+            マージン: 0 自動;
+            表示: グリッド;
+            グリッドテンプレート列: 1fr 1fr;
+            ギャップ: 4rem;
+            アイテムの位置揃え: 中央;
+        }
+
+        .about-content {
+            不透明度: 0;
+            変換: translateX(-50px);
+            遷移: すべて 0.8 秒の緩和;
+        }
+
+        .about-content.visible {
+            不透明度: 1;
+            変換: translateX(0);
+        }
+
+        .about-title {
+            フォントサイズ: clamp(2rem, 4vw, 3rem);
+            フォントの太さ: 800;
+            マージン下部: 1.5rem;
+            行の高さ: 1.2;
+            文字間隔: -0.02em;
+        }
+
+        .about-text {
+            フォントサイズ: 1.1rem;
+            色: var(--text-secondary);
+            行の高さ: 1.9;
+            マージン下部: 2rem;
+        }
+
+        .about-visual {
+            位置: 相対的;
+            不透明度: 0;
+            変換: translateX(50px);
+            遷移: すべて 0.8 秒、緩和 0.2 秒。
+        }
+
+        .about-visual.visible {
+            不透明度: 1;
+            変換: translateX(0);
+        }
+
+        .about-card {
+            背景: var(--glass-bg);
+            ボーダー: 1px ソリッド var(--glass-border);
+            境界線の半径: 24px;
+            パディング: 3rem;
+            背景フィルター: ぼかし(20px);
+            位置: 相対的;
+            オーバーフロー: 非表示;
+        }
+
+        .about-card::before {
+            コンテンツ： '';
+            位置: 絶対;
+            上: -100px;
+            右: -100px;
+            幅: 200px;
+            高さ: 200px;
+            背景: 放射状グラデーション(円、var(--accent-orange-glow) 0%、透明 70%);
+            フィルター: ぼかし(60px);
+        }
+
+        .stat-grid {
+            表示: グリッド;
+            グリッドテンプレート列: 1fr 1fr;
+            ギャップ: 2rem;
+        }
+
+        .stat-item {
+            テキスト配置: 中央;
+        }
+
+        .stat-value {
+            フォントサイズ: 3rem;
+            フォントの太さ: 900;
+            背景: linear-gradient(135deg, var(--accent-orange) 0%, var(--accent-cyan) 100%);
+            -webkit-background-clip: テキスト;
+            -webkit-text-fill-color: 透明;
+            背景クリップ: テキスト;
+            行の高さ: 1;
+            下部マージン: 0.5rem;
+        }
+
+        .stat-label {
+            フォントサイズ: 0.9rem;
+            色: var(--text-muted);
+            フォントの太さ: 500;
+        }
+
+        /* ===== 実績セクション ===== */
+        .実績 {
+            パディング: 120px 5%;
+            背景: linear-gradient(180deg, transparent 0%, rgba(0, 212, 255, 0.03) 50%, transparent 100%);
+        }
+
+        .実績グリッド{
+            最大幅: 1200px;
+            マージン: 0 自動;
+            表示: グリッド;
+            グリッドテンプレート列: repeat(auto-fit, minmax(350px, 1fr));
+            ギャップ: 2rem;
+        }
+
+        .達成カード {
+            背景: var(--glass-bg);
+            ボーダー: 1px ソリッド var(--glass-border);
+            境界線の半径: 20px;
+            パディング: 2rem;
+            背景フィルター: ぼかし(20px);
+            遷移: すべて 0.4 秒の緩和;
+            不透明度: 0;
+            変換: translateY(30px);
+        }
+
+        .達成カード.表示{
+            不透明度: 1;
+            変換: translateY(0);
+        }
+
+        .achievement-card:hover {
+            変換: translateY(-5px);
+            境界線の色: var(--accent-cyan);
+            ボックスシャドウ: 0 20px 60px rgba(0, 212, 255, 0.15);
+        }
+
+        .achievement-icon {
+            幅: 50px;
+            高さ: 50px;
+            背景: linear-gradient(135deg, rgba(255, 107, 53, 0.2) 0%, rgba(0, 212, 255, 0.2) 100%);
+            境界線の半径: 12px;
+            ディスプレイ: フレックス;
+            アイテムの位置揃え: 中央;
+            コンテンツの配置: 中央;
+            マージン下部: 1.5rem;
+            フォントサイズ: 1.5rem;
+        }
+
+        .達成タイトル {
+            フォントサイズ: 1.25rem;
+            フォントの太さ: 700;
+            下部マージン: 0.75rem;
+        }
+
+        .達成-説明 {
+            色: var(--text-secondary);
+            フォントサイズ: 0.95rem;
+            行の高さ: 1.7;
+        }
+
+        .達成タグ {
+            ディスプレイ: フレックス;
+            flex-wrap: ラップ;
+            ギャップ：0.5rem;
+            上マージン: 1.5rem;
+        }
+
+        .達成タグ {
+            パディング: 0.3rem 0.8rem;
+            背景: rgba(0, 212, 255, 0.1);
+            境界線: 1px 実線 rgba(0, 212, 255, 0.2);
+            境界線の半径: 50px;
+            フォントサイズ: 0.75rem;
+            色: var(--accent-cyan);
+        }
+
+        /* ===== 連絡先セクション ===== */
+        。接触 {
+            パディング: 120px 5%;
+        }
+
+        .contact-container {
+            最大幅: 800px;
+            マージン: 0 自動;
+        }
+
+        .連絡先カード{
+            背景: var(--glass-bg);
+            ボーダー: 1px ソリッド var(--glass-border);
+            境界線の半径: 24px;
+            パディング: 3rem;
+            背景フィルター: ぼかし(20px);
+            位置: 相対的;
+            オーバーフロー: 非表示;
+        }
+
+        .contact-card::before {
+            コンテンツ： '';
+            位置: 絶対;
+            上: -200px;
+            左：50％
+            変換: translateX(-50%);
+            幅: 400px;
+            高さ: 400px;
+            背景: 放射状グラデーション(円、var(--accent-cyan-glow) 0%、透明 70%);
+            フィルター: ぼかし(100px);
+            不透明度: 0.3;
+        }
+
+        .お問い合わせフォーム{
+            位置: 相対的;
+            zインデックス: 1;
+        }
+
+        .form-group {
+            マージン下部: 1.5rem;
+        }
+
+        .form-label {
+            表示: ブロック;
+            フォントサイズ: 0.9rem;
+            フォントの太さ: 500;
+            下部マージン: 0.5rem;
+            色: var(--text-secondary);
+        }
+
+        .form-input,
+        .form-textarea {
+            幅: 100%;
+            パディング：1rem 1.25rem;
+            背景: rgba(255, 255, 255, 0.05);
+            ボーダー: 1px ソリッド var(--glass-border);
+            境界線の半径: 12px;
+            色: var(--text-primary);
+            フォントファミリー: 継承;
+            フォントサイズ: 1rem;
+            遷移: すべて 0.3 秒の緩和;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            アウトライン: なし;
+            境界線の色: var(--accent-cyan);
+            ボックスシャドウ: 0 0 20px rgba(0, 212, 255, 0.2);
+        }
+
+        .form-textarea {
+            最小高さ: 150px;
+            resize: 垂直;
+        }
+
+        .form-row {
+            表示: グリッド;
+            グリッドテンプレート列: 1fr 1fr;
+            ギャップ：1.5rem;
+        }
+
+        .送信ボタン{
+            幅: 100%;
+            パディング：1.25rem;
+            背景: linear-gradient(135deg, var(--accent-orange) 0%, #ff8c5a 100%);
+            境界線: なし;
+            境界線の半径: 12px;
+            色: 白;
+            フォントサイズ: 1rem;
+            フォントの太さ: 600;
+            カーソル: ポインタ;
+            遷移: すべて 0.3 秒の緩和;
+            ボックスシャドウ: 0 10px 40px var(--accent-orange-glow);
+        }
+
+        .submit-btn:hover {
+            変換: translateY(-2px);
+            ボックスシャドウ: 0 15px 50px var(--accent-orange-glow);
+        }
+
+        .ソーシャルリンク {
+            ディスプレイ: フレックス;
+            コンテンツの配置: 中央;
+            ギャップ: 1rem;
+            上マージン: 2rem;
+        }
+
+        .ソーシャルリンク{
+            幅: 50px;
+            高さ: 50px;
+            背景: var(--glass-bg);
+            ボーダー: 1px ソリッド var(--glass-border);
+            境界線の半径: 12px;
+            ディスプレイ: フレックス;
+            アイテムの位置揃え: 中央;
+            コンテンツの配置: 中央;
+            色: var(--text-secondary);
+            テキスト装飾: なし;
+            遷移: すべて 0.3 秒の緩和;
+            フォントサイズ: 1.25rem;
+        }
+
+        .social-link:hover {
+            境界線の色: var(--accent-cyan);
+            色: var(--accent-cyan);
+            ボックスシャドウ: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+
+        /* ===== フッター ===== */
+        フッター {
+            パディング: 3rem 5%;
+            border-top: 1px ソリッド var(--glass-border);
+            テキスト配置: 中央;
+        }
+
+        .footer-logo {
+            フォントサイズ: 2rem;
+            フォントの太さ: 900;
+            背景: linear-gradient(135deg, var(--accent-orange) 0%, var(--accent-cyan) 100%);
+            -webkit-background-clip: テキスト;
+            -webkit-text-fill-color: 透明;
+            背景クリップ: テキスト;
+            マージン下部: 1rem;
+        }
+
+        .footer-tagline {
+            色: var(--text-muted);
+            フォントサイズ: 0.9rem;
+            マージン下部: 1.5rem;
+        }
+
+        .footer-著作権 {
+            色: var(--text-muted);
+            フォントサイズ: 0.8rem;
+        }
+
+        /* ===== レスポンシブ ===== */
+        @media (最大幅: 968px) {
+            .about-container {
+                グリッドテンプレート列: 1fr;
+                ギャップ: 3rem;
+            }
+
+            .about-visual {
+                順序: -1;
+            }
+
+            .form-row {
+                グリッドテンプレート列: 1fr;
+            }
+
+            .nav-links {
+                表示: なし;
+            }
+        }
+
+        @media (最大幅: 768px) {
+            。ヒーロー {
+                パディング: 100px 5% 60px;
+            }
+
+            .実績グリッド{
+                グリッドテンプレート列: 1fr;
+            }
+
+            .サービスカード{
+                パディング: 2rem;
+                最小高さ: 350px;
+            }
+
+            .carousel-slide {
+                パディング: 0 1rem;
+            }
+
+            .stat-grid {
+                グリッドテンプレート列: 1fr 1fr;
+                ギャップ：1.5rem;
+            }
+
+            .stat-value {
+                フォントサイズ: 2.5rem;
+            }
+        }
+
+        /* ===== スクロールアニメーション ===== */
+        .フェードイン {
+            不透明度: 0;
+            変換: translateY(30px);
+            遷移: すべて 0.6 秒の緩和;
+        }
+
+        .フェードイン.可視{
+            不透明度: 1;
+            変換: translateY(0);
+        }
+
+        /* ===== カスタムスクロールバー ===== */
+        ::-webkit-スクロールバー {
+            幅: 8px;
+        }
+
+        ::-webkit-スクロールバー-トラック {
+            背景: var(--bg-primary);
+        }
+
+        ::-webkit-スクロールバー-サムネイル {
+            背景: linear-gradient(135deg, var(--accent-orange), var(--accent-cyan));
+            境界線の半径: 4px;
+        }
+    </スタイル>
+</head>
+<本文>
+    <!-- ナビゲーション -->
+    <nav id="navbar">
+        <div class="logo">ENIAC株式会社</div>
+        <ul class="nav-links">
+            <li><a href="#hero">ホーム</a></li>
+            <li><a href="#services">サービス</a></li>
+            <li><a href="#about">について</a></li>
+            <li><a href="#achievements">作品</a></li>
+            <li><a href="#contact">お問い合わせ</a></li>
+        </ul>
+    </nav>
+
+    <!-- ヒーローセクション -->
+    <セクション class="hero" id="hero">
+        <div class="hero-bg">
+            <div class="grid-lines"></div>
+            <div class="floating-elements">
+                <div class="floating-circle"></div>
+                <div class="floating-circle"></div>
+                <div class="floating-circle"></div>
+            </div>
+        </div>
+        <div class="hero-content">
+            <span class="tagline">スマートなサポート。スマートな学校。</span>
+            <h1 class="ヒーロータイトル">
+                学校生活を、<br>
+                <span class="highlight">テクノロジー</span>で<br>
+                何倍も快適に。
+            </h1>
+            <p class="hero-subtitle">
+                ITクラスの学びを支えるプロフェッショナルチーム。<br>
+                学生の実践型ITソリューションで、教育現場の課題を解決します。
+            </p>
+            <div class="hero-cta">
+                <a href="#達成" class="btn btn-primary">
+                    <span>私たちの仕事を見る</span>
+                    <svg 幅="20" 高さ="20" ビューボックス="0 0 24 24" 塗りつぶし="なし" ストローク="現在の色" ストローク幅="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+                <a href="#contact" class="btn btn-secondary">お問い合わせ</a>
+            </div>
+        </div>
+    </セクション>
+
+    <!-- サービスセクション -->
+    <セクション class="サービス" id="サービス">
+        <div class="セクションヘッダーフェードイン">
+            <span class="section-label">当社のサービス</span>
+            <h2 class="section-title">私たちができること</h2>
+        </div>
+        <div class="カルーセルコンテナ">
+            <div class="carousel-track" id="carouselTrack">
+                <!-- スライド 1 -->
+                <div class="carousel-slide">
+                    <div class="サービスカード">
+                        <span class="サービス番号">01</span>
+                        <div class="service-icon">🎯</div>
+                        <h3 class="service-title">トータルミッション</h3>
+                        <p class="service-main">学校生活を、テクノロジーでもっと快適に。</p>
+                        <p class="service-desc">クラス全体を支えるIT。チーム技術と創造性を組み合わせ、教育現場の「当たり前」をアップデートします。</p>
+                    </div>
+                </div>
+                <!-- スライド 2 -->
+                <div class="carousel-slide">
+                    <div class="サービスカード">
+                        <span class="サービス番号">02</span>
+                        <div class="service-icon">⚡</div>
+                        <h3 class="service-title">ITサポート × インフラストラクチャ</h3>
+                        <p class="service-main">止まらない学びを、足元から支える。</p>
+                        <p class="service-desc">Chromebook 管理・トラブル対応・充電キャビネット最適化。IT インフラの安定運用で、環境を確実にサポートします。</p>
+                    </div>
+                </div>
+                <!-- スライド 3 -->
+                <div class="carousel-slide">
+                    <div class="サービスカード">
+                        <span class="サービス番号">03</span>
+                        <div class="service-icon">🔧</div>
+                        <h3 class="service-title">製品開発</h3>
+                        <p class="service-main">不便を「便利」に変える仕組みを作ります。</p>
+                        <p class="service-desc">クラスの課題を解決する独自システムを開発・運用します。現場のニーズを深く考え、実用的なソリューションを提供します。</p>
+                    </div>
+                </div>
+                <!-- スライド 4 -->
+                <div class="carousel-slide">
+                    <div class="サービスカード">
+                        <span class="サービス番号">04</span>
+                        <div class="service-icon">✨</div>
+                        <h3 class="service-title">クリエイティブ＆マーケティング</h3>
+                        <p class="service-main">情報を、正しく、魅力的に届けます。</p>
+                        <p class="service-desc">戦略的で活動価値を最大化するデザイン。ビジュアルコミュニケーションの力で、メッセージを効果的に伝えます。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-nav">
+                <button class="carousel-btn" id="prevBtn">
+                    <svg 幅="20" 高さ="20" ビューボックス="0 0 24 24" 塗りつぶし="なし" ストローク="現在の色" ストローク幅="2">
+                        <path d="M19 12H5M12 19l-7-7 7-7"/>
+                    </svg>
+                </ボタン>
+                <div class="carousel-dots" id="carouselDots">
+                    <div class="carousel-dot active" data-index="0"></div>
+                    <div class="carousel-dot" data-index="1"></div>
+                    <div class="carousel-dot" data-index="2"></div>
+                    <div class="carousel-dot" data-index="3"></div>
+                </div>
+                <button class="carousel-btn" id="nextBtn">
+                    <svg 幅="20" 高さ="20" ビューボックス="0 0 24 24" 塗りつぶし="なし" ストローク="現在の色" ストローク幅="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </ボタン>
+            </div>
+        </div>
+    </セクション>
+
+    <!-- セクションについて -->
+    <section class="about" id="about">
+        <div class="about-container">
+            <div class="about-content">
+                <span class="section-label">私たちについて</span>
+                <h2 class="about-title">学生発の<br>実践型ITチーム。</h2>
+                <p class="about-text">
+                    現場で生まれた課題を、現場で解決する。<br><br>
+                    私たちは、日々の学校生活の中で「不便」や「もっとこうなれば」という声を聞き、テクノロジーの力で解決策を提供します。<br><br>
+                    学生だからこそわかる視点と、プロフェッショナルな技術力を組み合わせ、教育現場に真に解決策を創り出します。
+                </p>
+                <a href="#contact" class="btn btn-primary">お問い合わせ</a>
+            </div>
+            <div class="about-visual">
+                <div class="about-card">
+                    <div class="stat-grid">
+                        <div class="stat-item">
+                            <div class="stat-value">5以上</div>
+                            <div class="stat-label">開発システム</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">100以上</div>
+                            <div class="stat-label">サポートブロック</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">24時間</div>
+                            <div class="stat-label">対応体制</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">∞</div>
+                            <div class="stat-label">改善への情熱</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </セクション>
+
+    <!-- 実績セクション -->
+    <section class="達成" id="達成">
+        <div class="セクションヘッダーフェードイン">
+            <span class="section-label">実績</span>
+            <h2 class="section-title">実績・開発事例</h2>
+        </div>
+        <div class="達成グリッド">
+            <div class="達成カード">
+                <div class="achievement-icon">💻</div>
+                <h3 class="achievement-title">開発システム一覧</h3>
+                <p class="achievement-desc">Task-Checker（宿題提出管理システム）、その他のツール、クラス運営を効率化する複数のシステムを開発・運用中。</p>
+                <div class="達成タグ">
+                    <span class="achievement-tag">ウェブアプリ</span>
+                    <span class="achievement-tag">自動化</span>
+                    <span class="achievement-tag">ダッシュボード</span>
+                </div>
+            </div>
+            <div class="達成カード">
+                <div class="達成-icon">📈</div>
+                <h3 class="achievement-title">改善事例</h3>
+                <p class="achievement-desc">Chromebook の充電管理の最適化により、授業中のバッテリー切れを 90% 削減。IT 機器のトラブル対応時間平均 50% 短縮。</p>
+                <div class="達成タグ">
+                    <span class="achievement-tag">効率性</span>
+                    <span class="achievement-tag">最適化</span>
+                </div>
+            </div>
+            <div class="達成カード">
+                <div class="achievement-icon">🛠️</div>
+                <h3 class="achievement-title">サポート実績</h3>
+                <p class="achievement-desc">日常的なIT機器のトラブルから、キーボードの不具合、スライドの基本サポート、その他暫定的なサポートを提供します。暫定100件以上の対応実績。</p>
+                <div class="達成タグ">
+                    <span class="achievement-tag">トラブルシューティング</span>
+                    <span class="achievement-tag">24時間サポート</span>
+                </div>
+            </div>
+        </div>
+    </セクション>
+
+    <!-- お問い合わせセクション -->
+    <section class="contact" id="contact">
+        <div class="連絡先コンテナ">
+            <div class="セクションヘッダーフェードイン">
+                <span class="section-label">お問い合わせ</span>
+                <h2 class="section-title">お問い合わせ</h2>
+            </div>
+            <div class="連絡先カード">
+                <form class="contact-form" id="contactForm">
+                    <div class="form-row">
+                        <div class="フォームグループ">
+                            <label class="form-label" for="name">お名前</label>
+                            <input type="text" id="name" class="form-input" placeholder="山田太郎" 必須>
+                        </div>
+                        <div class="フォームグループ">
+                            <label class="form-label" for="email">メールアドレス</label>
+                            <input type="email" id="email" class="form-input" placeholder="example@email.com" 必須>
+                        </div>
+                    </div>
+                    <div class="フォームグループ">
+                        <label class="form-label" for="subject">件名</label>
+                        <input type="text" id="subject" class="form-input" placeholder="お問い合わせ内容の件名">
+                    </div>
+                    <div class="フォームグループ">
+                        <label class="form-label" for="message">メッセージ</label>
+                        <textarea id="message" class="form-textarea" placeholder="お問い合わせ内容をご記入ください" 必須></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        送信する
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline; vertical-align: middle; margin-left: 8px;">
+                            <パス d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                        </svg>
+                    </ボタン>
+                </フォーム>
+                <div class="social-links">
+                    <a href="#" class="social-link" aria-label="Twitter">
+                        <svg 幅="20" 高さ="20" ビューボックス="0 0 24 24" 塗りつぶし="現在の色">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-link" aria-label="インスタグラム">
+                        <svg 幅="20" 高さ="20" ビューボックス="0 0 24 24" 塗りつぶし="なし" ストローク="現在の色" ストローク幅="2">
+                            <rect x="2" y="2" 幅="20" 高さ="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <行 x1="17.5" y1="6.5" x2="17.51" y2="6.5"></行>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-link" aria-label="GitHub">
+                        <svg 幅="20" 高さ="20" ビューボックス="0 0 24 24" 塗りつぶし="現在の色">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </セクション>
+
+    <!-- フッター -->
+    <フッター>
+        <div class="footer-logo">ENIAC株式会社</div>
+        <p class="footer-tagline">スマートなサポート。スマートなスクール。</p>
+        <p class="footer-copyright">© 2026 ENIAC株式会社.無断転載を禁じます。</p>
+    </フッター>
+
+    <スクリプト>
+        // ===== ナビゲーションスクロール効果 =====
+        const navbar = document.getElementById('navbar');
+        
+        window.addEventListener('スクロール', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('スクロール');
+            } それ以外 {
+                navbar.classList.remove('スクロール');
+            }
+        });
+
+        // ===== カルーセル =====
+        const トラック = document.getElementById('carouselTrack');
+        const dots = document.querySelectorAll('.carousel-dot');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        currentSlide = 0 とします。
+        const totalSlides = 4;
+        autoSlideIntervalを設定します。
+
+        関数 updateCarousel() {
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            dots.forEach((ドット, インデックス) => {
+                dot.classList.toggle('active', インデックス === currentSlide);
+            });
+        }
+
+        関数 nextSlide() {
+            現在のスライド = (現在のスライド + 1) % 合計スライド数;
+            Carousel を更新します。
+        }
+
+        関数 prevSlide() {
+            現在のスライド = (現在のスライド - 1 + スライドの合計) % スライドの合計;
+            Carousel を更新します。
+        }
+
+        関数goToSlide(インデックス) {
+            currentSlide = インデックス;
+            Carousel を更新します。
+            自動スライドをリセットします。
+        }
+
+        関数resetAutoSlide() {
+            クリアインターバル(autoSlideInterval);
+            autoSlideInterval = setInterval(nextSlide, 5000);
+        }
+
+        prevBtn.addEventListener('click', () => {
+            前のスライド();
+            自動スライドをリセットします。
+        });
+
+        nextBtn.addEventListener('click', () => {
+            次のスライド();
+            自動スライドをリセットします。
+        });
+
+        dots.forEach((ドット, インデックス) => {
+            dot.addEventListener('click', () => goToSlide(index));
+        });
+
+        // 自動スライド
+        autoSlideInterval = setInterval(nextSlide, 5000);
+
+        // ===== スクロールアニメーション =====
+        const オブザーバーオプション = {
+            閾値: 0.1、
+            ルートマージン: '0px 0px -50px 0px'
+        };
+
+        const オブザーバー = 新しい IntersectionObserver((エントリ) => {
+            エントリ.forEach(エントリ => {
+                エントリが交差している場合
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, オブザーバーオプション);
+
+        // フェードイン要素を観察する
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // セクションについて観察する
+        document.querySelectorAll('.about-content, .about-visual').forEach(el => observer.observe(el));
+
+        // 達成カードを交互に観察する
+        document.querySelectorAll('.achievement-card').forEach((card, index) => {
+            card.style.transitionDelay = `${index * 0.15}s`;
+            オブザーバー.観察(カード);
+        });
+
+        // ===== フォームの送信 =====
+        const contactForm = document.getElementById('contactForm');
+        
+        contactForm.addEventListener('送信', (e) => {
+            e.preventDefault();
+            
+            // フォームデータを取得する
+            const formData = 新しい FormData(contactForm);
+            const data = Object.fromEntries(formData);
+            
+            // フォームの送信をシミュレートする
+            const submitBtn = contactForm.querySelector('.submit-btn');
+            constoriginalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '送信中...';
+            送信ボタンを無効にします。
+            
+            setTimeout(() => {
+                submitBtn.innerHTML = '送信完了 ✓';
+                submitBtn.style.background = '線形グラデーション(135度, #00d4ff 0%, #00a8cc 100%)';
+                
+                setTimeout(() => {
+                    submitBtn.innerHTML = オリジナルテキスト;
+                    submitBtn.style.background = '';
+                    送信ボタン.disabled = false;
+                    contactForm.reset();
+                }, 2000);
+            }, 1500);
+        });
+
+        // ===== ナビゲーションのためのスムーズスクロール =====
+        document.querySelectorAll('a[href^="#"]').forEach(アンカー => {
+            アンカー.addEventListener('クリック', 関数(e) {
+                e.preventDefault();
+                const ターゲット = document.querySelector(this.getAttribute('href'));
+                if (ターゲット) {
+                    ターゲット.scrollIntoView({
+                        動作:「スムーズ」
+                        ブロック: '開始'
+                    });
+                }
+            });
+        });
+
+        // ===== ヒーローの視差効果 =====
+        window.addEventListener('スクロール', () => {
+            定数 scrolled = window.scrollY;
+            const hero = document.querySelector('.hero-bg');
+            if (ヒーロー && スクロール < window.innerHeight) {
+                hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+            }
+        });
+    </スクリプト>
+</本文>
+</html>
